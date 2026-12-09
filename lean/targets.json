@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192415-F0FB-NishiokaSatoBernoulliHarmonicZeta",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $k$, prove that\n\n$$\n\\begin{aligned}\n&-\\frac{2^{-2k-2}}{k+1}H_{2k+1}\n-\\sum_{m=1}^{k}\\frac{2^{-2k-2}(2^{2m}-2)}{k-m+1}\\frac{B_{2m}}{2m}\\\\\n&\\quad+\\sum_{j=0}^{2k+1}\\frac{(-1)^j}{2^{2k-j}}\\binom{2k+1}{j}H_j\\zeta(-j)\\\\\n&\\quad+(1-2^{-2k-1})H_{2k+1}\\frac{B_{2k+2}}{k+1}=0.\n\\end{aligned}\n$$",
+          "title": "Nishioka–Sato’s Bernoulli–harmonic–zeta identity for the free scalar on hyperbolic space",
+          "value": "The identity cancels the terms without a Riemann zeta derivative in the spectral zeta derivative at $\\nu=\\frac12$. This gives the simplification used to compute the free energy of a conformally coupled free scalar on even-dimensional hyperbolic space."
+        },
+        "zh": {
+          "statement": "证明下式对每个非负整数 $k$ 成立。\n\n$$\n\\begin{aligned}\n&-\\frac{2^{-2k-2}}{k+1}H_{2k+1}\n-\\sum_{m=1}^{k}\\frac{2^{-2k-2}(2^{2m}-2)}{k-m+1}\\frac{B_{2m}}{2m}\\\\\n&\\quad+\\sum_{j=0}^{2k+1}\\frac{(-1)^j}{2^{2k-j}}\\binom{2k+1}{j}H_j\\zeta(-j)\\\\\n&\\quad+(1-2^{-2k-1})H_{2k+1}\\frac{B_{2k+2}}{k+1}=0.\n\\end{aligned}\n$$",
+          "title": "Nishioka–Sato 双曲空间自由标量场的伯努利数、调和数与 ζ 函数恒等式",
+          "value": "该恒等式使谱 ζ 函数在 $\\nu=\\frac12$ 时的导数中，凡不含黎曼 ζ 函数导数的项相互抵消。论文利用这一化简求偶维双曲空间上共形耦合自由标量场的自由能。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tatsuma Nishioka",
+          "Yoshiki Sato"
+        ],
+        "locator": "Appendix C, p. 52 (PDF p. 54), equation (C.12) and the paragraph immediately below it.",
+        "path": "README.md",
+        "prior_credit": "Nishioka and Sato conjecture (C.12) and report numerical checks through k = 100 in arXiv v5. The cited fixed TrureTuring theorem proves (C.12) for all nonnegative integers k.",
+        "revision": "bc338848822f7a5b2977822983440100fed5c9ca",
+        "sha256": "a97f0992297a22d583d9f6f7bdcab97b0d26366163a3f51fc376cf5a6cf78e83"
+      },
+      "state": "preparing",
+      "target_digest": "c1df05345f0dee9abeb8e18666c5fa174ff6da61bc7e50cc23951a8510e1b68a"
+    }
+  }
 }
