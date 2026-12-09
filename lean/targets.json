@@ -24,6 +24,30 @@
           "value": "该恒等式使谱 ζ 函数在 $\\nu=\\frac12$ 时的导数中，凡不含黎曼 ζ 函数导数的项相互抵消。论文利用这一化简求偶维双曲空间上共形耦合自由标量场的自由能。"
         }
       },
+      "review": {
+        "boundary_cases": "At k = 0 the m sum is empty and the j sum includes 0 and 1. The j = 0 contribution vanishes through H_0. The upper j endpoint always gives exponent −1.",
+        "correspondence": {
+          "conclusion": "The negative leading term, the subtracted Bernoulli sum, the added zeta sum and the final Bernoulli term together equal zero in ℂ.",
+          "correspondence": "Icc 1 k and range (2 * k + 2) implement the source endpoints. The powers with negative or sign-changing exponents use ℤ and k−m+1 is evaluated in ℂ.",
+          "definitions": "Mathlib harmonic, bernoulli and Nat.choose supply the harmonic numbers, Bernoulli numbers and binomial coefficients. riemannZeta gives the analytic continuation used at the nonpositive integer inputs.",
+          "hypotheses": "The only outer restriction is k ∈ ℕ. The stated finite ranges supply the restrictions on m and j.",
+          "reviewer": "site-review-vhyDirkpvoIyMVVBHb0SNPc0aLm6tsHOCPOBY2pbsNM",
+          "scope": "The universal target is the stand-alone equation (C.12). Section 4.1.2 invokes it at ν = 1/2 in the passage from (4.19) to (4.21).",
+          "source_statement": "Appendix C, printed page 52, equation (C.12) and the next paragraph state the vanishing identity, explain k = 0, and report checks through k = 100."
+        },
+        "dependencies": "The target imports Mathlib.NumberTheory.LSeries.HurwitzZetaValues and Mathlib.NumberTheory.Harmonic.Defs. The separate fixed upstream declaration supplies the proof.",
+        "domains": "The indices k, m and j are natural numbers. The sums and equality have complex values, and the relevant powers of two take integer exponents.",
+        "evidence": {
+          "audit_sha256": "4aae9803fd2ffbbc13da15d01c709ddd8dd61561d9143ef629051452ddf5155a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4e8192575c8bf37ec855d1a933d7968870df64ea12cccad5cf6391989495f14f"
+        },
+        "nonvacuity": "Both zero and positive k are covered. The m range first becomes nonempty at k = 1 and the j range contains 1 at every k.",
+        "preparer": "site-publication-bc338848822f7a5b2977822983440100fed5c9ca",
+        "reviewer": "site-review-vhyDirkpvoIyMVVBHb0SNPc0aLm6tsHOCPOBY2pbsNM",
+        "source_sha256": "a97f0992297a22d583d9f6f7bdcab97b0d26366163a3f51fc376cf5a6cf78e83",
+        "target_digest": "c1df05345f0dee9abeb8e18666c5fa174ff6da61bc7e50cc23951a8510e1b68a"
+      },
       "source": {
         "authors": [
           "Tatsuma Nishioka",
@@ -35,7 +59,7 @@
         "revision": "bc338848822f7a5b2977822983440100fed5c9ca",
         "sha256": "a97f0992297a22d583d9f6f7bdcab97b0d26366163a3f51fc376cf5a6cf78e83"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c1df05345f0dee9abeb8e18666c5fa174ff6da61bc7e50cc23951a8510e1b68a"
     }
   }
