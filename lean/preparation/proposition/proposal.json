@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonnegative integer $k$, prove that",
+      "id": "universal-index",
+      "lean_fragment": "  ∀ k : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $H_j=\\sum_{r=1}^{j}1/r$ for the harmonic numbers, with $H_0=0$.",
+      "id": "harmonic-numbers",
+      "lean_fragment": "((2 * k + 1).choose j) * harmonic j * riemannZeta (-j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "-\\frac{2^{-2k-2}}{k+1}H_{2k+1}",
+      "id": "first-term",
+      "lean_fragment": "    -((2 : ℂ) ^ (-(2 * k + 2 : ℤ)) / (k + 1)) * harmonic (2 * k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "-\\sum_{m=1}^{k}\\frac{2^{-2k-2}(2^{2m}-2)}{k-m+1}\\frac{B_{2m}}{2m}",
+      "id": "bernoulli-sum",
+      "lean_fragment": "      - ∑ m ∈ Icc 1 k, (2 : ℂ) ^ (-(2 * k + 2 : ℤ)) * (2 ^ (2 * m) - 2) / ((k : ℂ) - m + 1) *\n          (bernoulli (2 * m) / (2 * m))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "+\\sum_{j=0}^{2k+1}\\frac{(-1)^j}{2^{2k-j}}\\binom{2k+1}{j}H_j\\zeta(-j)",
+      "id": "zeta-sum",
+      "lean_fragment": "      + ∑ j ∈ range (2 * k + 2), (-1) ^ j / (2 : ℂ) ^ ((2 * k : ℤ) - j) *\n          ((2 * k + 1).choose j) * harmonic j * riemannZeta (-j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "+(1-2^{-2k-1})H_{2k+1}\\frac{B_{2k+2}}{k+1}=0.",
+      "id": "final-term-and-zero",
+      "lean_fragment": "      + (1 - (2 : ℂ) ^ (-(2 * k + 1 : ℤ))) * harmonic (2 * k + 1) *\n          (bernoulli (2 * k + 2) / (k + 1)) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum over $m$ is empty for $k=0$.",
+      "id": "empty-sum-boundary",
+      "lean_fragment": "∑ m ∈ Icc 1 k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bc338848822f7a5b2977822983440100fed5c9ca",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the four terms of (C.12) as one complex equality for every nonnegative integer k, including the empty m sum at zero.",
+      "credit": "Tatsuma Nishioka and Yoshiki Sato state the conjecture and report numerical checks through k = 100 in Appendix C of arXiv:2101.02399v5. The fixed TrureTuring declaration proves the same identity.",
+      "motivation": "At ν = 1/2 this identity cancels all terms without Riemann zeta derivatives in the spectral zeta derivative and simplifies the free-energy calculation for a conformally coupled free scalar on even-dimensional hyperbolic space.",
+      "statement": "For every nonnegative integer $k$, prove that\n\n$$\n\\begin{aligned}\n&-\\frac{2^{-2k-2}}{k+1}H_{2k+1}\n-\\sum_{m=1}^{k}\\frac{2^{-2k-2}(2^{2m}-2)}{k-m+1}\\frac{B_{2m}}{2m}\\\\\n&\\quad+\\sum_{j=0}^{2k+1}\\frac{(-1)^j}{2^{2k-j}}\\binom{2k+1}{j}H_j\\zeta(-j)\\\\\n&\\quad+(1-2^{-2k-1})H_{2k+1}\\frac{B_{2k+2}}{k+1}=0.\n\\end{aligned}\n$$",
+      "title": "Nishioka–Sato’s Bernoulli–harmonic–zeta identity for the free scalar on hyperbolic space"
+    },
+    "zh": {
+      "contribution": "Lean 将式（C.12）的四项写成对每个非负整数 k 成立的复数等式，并覆盖 k = 0 时 m 求和为空的情形。",
+      "credit": "Tatsuma Nishioka 与 Yoshiki Sato 在 arXiv:2101.02399v5 附录 C 提出猜想，并报告数值核验至 k = 100。固定版本的 TrureTuring 声明证明同一恒等式。",
+      "motivation": "在 ν = 1/2 时，该恒等式使谱 ζ 函数的导数中凡不含黎曼 ζ 函数导数的项相消，从而简化偶维双曲空间上共形耦合自由标量场的自由能计算。",
+      "statement": "证明下式对每个非负整数 $k$ 成立。\n\n$$\n\\begin{aligned}\n&-\\frac{2^{-2k-2}}{k+1}H_{2k+1}\n-\\sum_{m=1}^{k}\\frac{2^{-2k-2}(2^{2m}-2)}{k-m+1}\\frac{B_{2m}}{2m}\\\\\n&\\quad+\\sum_{j=0}^{2k+1}\\frac{(-1)^j}{2^{2k-j}}\\binom{2k+1}{j}H_j\\zeta(-j)\\\\\n&\\quad+(1-2^{-2k-1})H_{2k+1}\\frac{B_{2k+2}}{k+1}=0.\n\\end{aligned}\n$$",
+      "title": "Nishioka–Sato 双曲空间自由标量场的伯努利数、调和数与 ζ 函数恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192415-F0FB-NishiokaSatoBernoulliHarmonicZeta",
+  "review_scope": {
+    "boundary_cases": "At k = 0 the m sum is empty and the j sum includes 0 and 1. The j = 0 contribution vanishes through H_0. The upper j endpoint always gives exponent −1.",
+    "correspondence": {
+      "conclusion": "The negative leading term, the subtracted Bernoulli sum, the added zeta sum and the final Bernoulli term together equal zero in ℂ.",
+      "correspondence": "Icc 1 k and range (2 * k + 2) implement the source endpoints. The powers with negative or sign-changing exponents use ℤ and k−m+1 is evaluated in ℂ.",
+      "definitions": "Mathlib harmonic, bernoulli and Nat.choose supply the harmonic numbers, Bernoulli numbers and binomial coefficients. riemannZeta gives the analytic continuation used at the nonpositive integer inputs.",
+      "hypotheses": "The only outer restriction is k ∈ ℕ. The stated finite ranges supply the restrictions on m and j.",
+      "reviewer": "site-review-vhyDirkpvoIyMVVBHb0SNPc0aLm6tsHOCPOBY2pbsNM",
+      "scope": "The universal target is the stand-alone equation (C.12). Section 4.1.2 invokes it at ν = 1/2 in the passage from (4.19) to (4.21).",
+      "source_statement": "Appendix C, printed page 52, equation (C.12) and the next paragraph state the vanishing identity, explain k = 0, and report checks through k = 100."
+    },
+    "dependencies": "The target imports Mathlib.NumberTheory.LSeries.HurwitzZetaValues and Mathlib.NumberTheory.Harmonic.Defs. The separate fixed upstream declaration supplies the proof.",
+    "domains": "The indices k, m and j are natural numbers. The sums and equality have complex values, and the relevant powers of two take integer exponents.",
+    "nonvacuity": "Both zero and positive k are covered. The m range first becomes nonempty at k = 1 and the j range contains 1 at every k.",
+    "preparer": "site-publication-bc338848822f7a5b2977822983440100fed5c9ca",
+    "reviewer": "site-review-vhyDirkpvoIyMVVBHb0SNPc0aLm6tsHOCPOBY2pbsNM",
+    "source_sha256": "a97f0992297a22d583d9f6f7bdcab97b0d26366163a3f51fc376cf5a6cf78e83",
+    "target_digest": "c1df05345f0dee9abeb8e18666c5fa174ff6da61bc7e50cc23951a8510e1b68a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tatsuma Nishioka",
+      "Yoshiki Sato"
+    ],
+    "locator": "Appendix C, p. 52 (PDF p. 54), equation (C.12) and the paragraph immediately below it.",
+    "path": "README.md",
+    "prior_credit": "Nishioka and Sato conjecture (C.12) and report numerical checks through k = 100 in arXiv v5. The cited fixed TrureTuring theorem proves (C.12) for all nonnegative integers k.",
+    "revision": "bc338848822f7a5b2977822983440100fed5c9ca",
+    "sha256": "a97f0992297a22d583d9f6f7bdcab97b0d26366163a3f51fc376cf5a6cf78e83"
+  },
+  "source_digest": "a97f0992297a22d583d9f6f7bdcab97b0d26366163a3f51fc376cf5a6cf78e83",
+  "sources": {
+    "README.md": {
+      "sha256": "a97f0992297a22d583d9f6f7bdcab97b0d26366163a3f51fc376cf5a6cf78e83"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.LSeries.HurwitzZetaValues\nimport Mathlib.NumberTheory.Harmonic.Defs\n\nopen Finset Nat\n\n/-- Nishioka and Sato's equation (C.12), arXiv:2101.02399v5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ,\n    -((2 : ℂ) ^ (-(2 * k + 2 : ℤ)) / (k + 1)) * harmonic (2 * k + 1)\n      - ∑ m ∈ Icc 1 k, (2 : ℂ) ^ (-(2 * k + 2 : ℤ)) * (2 ^ (2 * m) - 2) / ((k : ℂ) - m + 1) *\n          (bernoulli (2 * m) / (2 * m))\n      + ∑ j ∈ range (2 * k + 2), (-1) ^ j / (2 : ℂ) ^ ((2 * k : ℤ) - j) *\n          ((2 * k + 1).choose j) * harmonic j * riemannZeta (-j)\n      + (1 - (2 : ℂ) ^ (-(2 * k + 1 : ℤ))) * harmonic (2 * k + 1) *\n          (bernoulli (2 * k + 2) / (k + 1)) = 0\n",
+    "state": "preparing",
+    "target_digest": "c1df05345f0dee9abeb8e18666c5fa174ff6da61bc7e50cc23951a8510e1b68a"
+  },
+  "target_id": "proposition"
+}

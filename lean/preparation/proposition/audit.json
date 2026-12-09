@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower endpoint k = 0 is explicitly treated in the paragraph below (C.12).",
+      "clause": "universal-index",
+      "conclusion": "For each k the entire four-term expression is required to equal zero in ℂ.",
+      "definitions": "The natural-number type ℕ implements precisely this index domain.",
+      "dependencies": "The binder uses the natural-number type and the imports supply the functions in its body.",
+      "hypotheses": "The equality has no additional premise on k beyond its natural-number type.",
+      "nonvacuity": "The index type contains zero and one, and the equality must hold at both.",
+      "quantifiers": "The outer quantifier ranges over every nonnegative integer k.",
+      "scope_and_credit": "Nishioka and Sato conjecture (C.12) and report numerical checks through k = 100.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The defining sum is empty at zero, so H_0 = 0 kills the j = 0 summand.",
+      "clause": "harmonic-numbers",
+      "conclusion": "The zeta factor has H_j and the first and final terms have H_(2k+1).",
+      "definitions": "Mathlib harmonic gives the rational sum of reciprocals from 1 through the index.",
+      "dependencies": "Harmonic.Defs supplies harmonic, and the rational factors embed in the complex expression.",
+      "hypotheses": "The index is natural and the reciprocals start at one, so every denominator is nonzero.",
+      "nonvacuity": "H_1 = 1 contributes already at the smallest outer index k = 0.",
+      "quantifiers": "Each j has its own harmonic factor in the zeta sum, and the outer terms use index 2k+1.",
+      "scope_and_credit": "The notation is discussed after (4.19) and used in (C.12). The frozen manuscript expands the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 0 the first term is −2^(−2) times H_1, giving −1/4.",
+      "clause": "first-term",
+      "conclusion": "The leading minus applies to the coefficient multiplied by H_(2k+1).",
+      "definitions": "Its coefficient uses complex base two and integer exponent −(2k+2), divided by k+1.",
+      "dependencies": "The negative powers use integer exponentiation on the nonzero complex base two.",
+      "hypotheses": "The natural-number index makes k+1 positive and the denominator nonzero.",
+      "nonvacuity": "The coefficient and harmonic factor are nonzero, so cancellation with the other terms is required.",
+      "quantifiers": "The first term occurs for every k and sits outside both finite sums.",
+      "scope_and_credit": "This is the first term of (C.12) in Appendix C, with its printed minus sign.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Icc 1 0 is empty. For m = k in a nonempty interval, k−m+1 equals one.",
+      "clause": "bernoulli-sum",
+      "conclusion": "Lean subtracts the entire sum and uses B_(2m) at the even index 2m.",
+      "definitions": "The summand is 2^(−2k−2)(2^(2m)−2)/(k−m+1) times B_(2m)/(2m).",
+      "dependencies": "Finset gives the closed interval and Mathlib bernoulli gives the even-indexed Bernoulli numbers.",
+      "hypotheses": "Membership implies 1 ≤ m ≤ k. Both denominators are nonzero, with k−m+1 computed in ℂ.",
+      "nonvacuity": "The first nonempty case k = 1 includes m = 1 and its Bernoulli factor B_2.",
+      "quantifiers": "Finset.Icc 1 k covers m from one through k, including both endpoints.",
+      "scope_and_credit": "Equation (C.12) gives these bounds and the paragraph below it specifies omission of the sum at zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 0 the factor H_0 vanishes. At j = 2k+1 the integer exponent 2k−j equals −1.",
+      "clause": "zeta-sum",
+      "conclusion": "The sum is added and contains ζ values. The ζ derivatives in (C.11) are outside the vanishing identity.",
+      "definitions": "The summand multiplies (−1)^j/2^(2k−j), the binomial coefficient, H_j and the Riemann zeta value at −j.",
+      "dependencies": "Nat.choose and Mathlib riemannZeta supply the binomial coefficient and the analytically continued zeta function.",
+      "hypotheses": "The complex inputs −j avoid the pole at one, and powers of two never vanish.",
+      "nonvacuity": "For every k the j = 1 summand is present and contains the nonzero value ζ(−1) = −1/12.",
+      "quantifiers": "Finset.range (2 * k + 2) includes exactly 0 ≤ j ≤ 2k+1.",
+      "scope_and_credit": "This is the zeta term from (C.12). Appendix B gives the special values of the Riemann zeta function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the final term is (1−1/2) H_1 B_2 = 1/12.",
+      "clause": "final-term-and-zero",
+      "conclusion": "Lean adds the final term and equates the full four-term expression to zero.",
+      "definitions": "The final term is the product of 1−2^(−2k−1), H_(2k+1) and B_(2k+2)/(k+1).",
+      "dependencies": "Mathlib bernoulli uses B_1 = −1/2. The explicit Bernoulli factors in the identity use only positive even indices.",
+      "hypotheses": "The denominator k+1 is positive and the Bernoulli index 2k+2 is even and at least two.",
+      "nonvacuity": "The final term remains present at k = 0 and participates in the cancellation.",
+      "quantifiers": "The final term and right-hand side occur once for each k, outside the two summations.",
+      "scope_and_credit": "The last term and equality sign are taken from (C.12), which the authors state as the vanishing identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the four contributions are −1/4, 0, 1/6 and 1/12, with total zero.",
+      "clause": "empty-sum-boundary",
+      "conclusion": "The m sum vanishes at zero, leaving the other three terms in the equality.",
+      "definitions": "The empty finset sum gives zero in the ambient complex field.",
+      "dependencies": "Finset gives the empty-sum convention and the endpoint values use H_0, H_1, B_2 and ζ(−1).",
+      "hypotheses": "The boundary belongs to the unconditional equality over all natural k.",
+      "nonvacuity": "The j sum at k = 0 still has two indices, and the m sum has an index at k = 1.",
+      "quantifiers": "The outer quantification includes k = 0, so the inner bounds become 1 ≤ m ≤ 0.",
+      "scope_and_credit": "The paragraph immediately below (C.12) explicitly explains the omitted sum when k = 0.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4e8192575c8bf37ec855d1a933d7968870df64ea12cccad5cf6391989495f14f",
+  "repository": "lean4human/L4H-20261209-192415-F0FB-NishiokaSatoBernoulliHarmonicZeta",
+  "reviewer_operation": "site-review-vhyDirkpvoIyMVVBHb0SNPc0aLm6tsHOCPOBY2pbsNM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All four terms of (C.12), their signs and endpoints, the full natural-number range and the explicit empty sum at zero are covered. Section 4.1.2 and Appendix B fix the mathematical notation. The authors’ numerical checks and their use of the identity in the physical calculation explain its source and scope. Each clause is anchored in the frozen README and in the fixed Lean statement.",
+  "source_digest": "a97f0992297a22d583d9f6f7bdcab97b0d26366163a3f51fc376cf5a6cf78e83",
+  "target_id": "proposition"
+}
